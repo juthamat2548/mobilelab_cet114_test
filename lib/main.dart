@@ -1,22 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:mobilelab1cet114/screen/item.dart';  // ✅ ใช้แค่ Item
+import 'screen/home_page.dart';
 
 void main() {
-  runApp(const MyApp()); 
+  runApp(const RMUTRApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class RMUTRApp extends StatelessWidget {
+  const RMUTRApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,  // ซ่อนแถบ debug
-      title: "CET App ID:114",
+      title: 'RMUTR Activities',
       theme: ThemeData(
-        primarySwatch: Colors.blue,  // ธีมหลักโทนฟ้า
+        // 
+        primaryColor: const Color.fromARGB(255, 243, 172, 220), // 
+        scaffoldBackgroundColor: const Color.fromARGB(255, 233, 180, 241), // 
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromARGB(255, 239, 125, 203), // 
+          foregroundColor: Color.fromARGB(255, 236, 212, 230),       // 
+          elevation: 2,
+          centerTitle: true,
+        ),
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: Color.fromARGB(255, 221, 163, 232), // 
+        ),
+        colorScheme: ColorScheme.fromSwatch().copyWith(
+          secondary: const Color.fromARGB(255, 247, 134, 215), // 
+        ),
       ),
-      home: const Item(),   // ✅ หน้าแรกเป็น Item()
+      home: const HomePage(),
     );
   }
 }
